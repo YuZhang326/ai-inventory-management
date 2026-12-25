@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AIInventory.API/AIInventory.API.csproj" />
+    <Project Path="src/AIInventory.Application/AIInventory.Application.csproj" />
+    <Project Path="src/AIInventory.Contracts/AIInventory.Contracts.csproj" />
+    <Project Path="src/AIInventory.Domain/AIInventory.Domain.csproj" />
+    <Project Path="src/AIInventory.Infrastructure/AIInventory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AIInventory.Application.UnitTests/AIInventory.Application.UnitTests.csproj" />
+    <Project Path="tests/AIInventory.Architecture.Tests/AIInventory.Architecture.Tests.csproj" />
+    <Project Path="tests/AIInventory.Domain.UnitTests/AIInventory.Domain.UnitTests.csproj" />
+    <Project Path="tests/AIInventory.IntegrationTests/AIInventory.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
