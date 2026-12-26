@@ -13,6 +13,8 @@ public sealed class CategoryConfiguration
         builder.ToTable("categories");
 
         builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(x => x.Name)
             .IsRequired()

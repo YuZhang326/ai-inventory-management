@@ -16,7 +16,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226215241_SyncInventoryModel";
+    public override string LastMigrationId => "20261226224800_ConfigureApplicationGeneratedIds";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -30,7 +30,6 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("AIInventory.Domain.Entities.Category", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
                 b.Property<DateTimeOffset>("CreatedAt")
@@ -62,7 +61,6 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("AIInventory.Domain.Entities.Product", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
                 b.Property<Guid>("CategoryId")
@@ -124,7 +122,6 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("AIInventory.Domain.Entities.Stock", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
                 b.Property<DateTimeOffset>("CreatedAt")
@@ -179,7 +176,6 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("AIInventory.Domain.Entities.StockMovement", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
                 b.Property<int>("MovementType")
@@ -232,7 +228,6 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("AIInventory.Domain.Entities.Warehouse", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
                 b.Property<string>("Address")

@@ -26,6 +26,8 @@ public sealed class StockMovementConfiguration
         });
 
         builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(x => x.MovementType)
             .HasConversion<int>()

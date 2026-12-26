@@ -13,6 +13,8 @@ public sealed class WarehouseConfiguration
         builder.ToTable("warehouses");
 
         builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(x => x.Code)
             .IsRequired()

@@ -30,6 +30,8 @@ public sealed class StockConfiguration
         });
 
         builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id)
+            .ValueGeneratedNever();
 
         builder.Property(x => x.QuantityOnHand)
             .HasPrecision(18, 4);
