@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using AIInventory.Domain.Entities;
+using AIInventory.Application.Common.Interfaces;
 
 namespace AIInventory.Infrastructure.Persistence;
 
 public sealed class InventoryDbContext(
     DbContextOptions<InventoryDbContext> options)
-    : DbContext(options)
+    : DbContext(options), IInventoryDbContext
 {
     public DbSet<Category> Categories => Set<Category>();
 

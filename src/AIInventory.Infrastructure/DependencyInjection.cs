@@ -3,6 +3,7 @@ using AIInventory.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using AIInventory.Application.Common.Interfaces;
 
 namespace AIInventory.Infrastructure;
 
@@ -21,6 +22,9 @@ public static class DependencyInjection
         {
             options.UseNpgsql(connectionString);
         });
+
+        services.AddScoped<IInventoryDbContext>(provider =>
+            provider.GetRequiredService<InventoryDbContext>());
 
         services.AddHealthChecks()
             .AddNpgSql(
