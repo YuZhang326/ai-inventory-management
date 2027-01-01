@@ -16,7 +16,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226224800_ConfigureApplicationGeneratedIds";
+    public override string LastMigrationId => "20270101211216_CategoryCaseInsensitiveName";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,6 +25,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+        NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("AIInventory.Domain.Entities.Category", b =>
@@ -45,7 +46,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(150)
-                    .HasColumnType("character varying(150)");
+                    .HasColumnType("citext");
 
                 b.Property<DateTimeOffset?>("UpdatedAt")
                     .HasColumnType("timestamp with time zone");
@@ -55,7 +56,10 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Name")
                     .IsUnique();
 
-                b.ToTable("categories");
+                b.ToTable("categories", t =>
+                    {
+                        t.HasCheckConstraint("ck_categories_name_length", "char_length(\"Name\") BETWEEN 1 AND 150");
+                    });
             });
 
         modelBuilder.Entity("AIInventory.Domain.Entities.Product", b =>

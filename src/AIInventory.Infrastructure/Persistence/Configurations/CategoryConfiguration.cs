@@ -10,7 +10,12 @@ public sealed class CategoryConfiguration
 {
     public void Configure(EntityTypeBuilder<Category> builder)
     {
-        builder.ToTable("categories");
+        builder.ToTable("categories", table =>
+        {
+            table.HasCheckConstraint(
+                "ck_categories_name_length",
+                "char_length(\"Name\") BETWEEN 1 AND 150");
+        });
 
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id)
@@ -18,7 +23,8 @@ public sealed class CategoryConfiguration
 
         builder.Property(x => x.Name)
             .IsRequired()
-            .HasMaxLength(150);
+            .HasMaxLength(150)
+            .HasColumnType("citext");
 
         builder.Property(x => x.Description)
             .HasMaxLength(1000);

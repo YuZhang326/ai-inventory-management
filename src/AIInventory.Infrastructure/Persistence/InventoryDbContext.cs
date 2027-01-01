@@ -23,6 +23,8 @@ public sealed class InventoryDbContext(
         ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        
+        modelBuilder.HasPostgresExtension("citext");
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(InventoryDbContext).Assembly);
